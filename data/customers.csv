@@ -1,0 +1,12 @@
+
+Customer_ID,Name,Email,Age,Phone
+101,Arun,arun@gmail.com,25,9876543210
+102,Divya,divya@gmail.com,28,9876543211
+103,Ravi,ravi@gmail.com,30,9876543212
+104,,kumar@gmail.com,22,9876543213
+105,Meena,invalid-email,27,9876543214
+106,Arun,arun@gmail.com,25,9876543210
+107,Karthik,karthik@gmail.com,,9876543215
+108,Priya,priya@gmail.com,150,9876543216
+109,Suresh,suresh@gmail.com,32,
+110,Anu,anu@gmail.com,26,9876543217
