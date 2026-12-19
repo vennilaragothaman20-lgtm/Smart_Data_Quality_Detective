@@ -77,11 +77,40 @@ uploaded_file = st.file_uploader(
 
 if uploaded_file is not None:
 
-    data = pd.read_csv(
-        uploaded_file,
-        dtype={"Phone": "string"}
-    )
+    data = pd.read_csv(uploaded_file)
 
+    # Clean column names
+    data.columns = data.columns.str.strip()
+
+    # Convert phone numbers to text
+    if "Phone" in data.columns:
+        data["Phone"] = data["Phone"].astype("string")
+
+    # CHECK REQUIRED COLUMNS
+    required_columns = [
+        "Customer_ID",
+        "Name",
+        "Email",
+        "Age",
+        "Phone"
+    ]
+
+    missing_columns = [
+        col for col in required_columns
+        if col not in data.columns
+    ]
+
+    if missing_columns:
+        st.error(f"Missing columns in CSV: {missing_columns}")
+        st.stop()
+
+    # Your existing code continues here
+    st.subheader("👥 Customer Data")
+    st.dataframe(data, use_container_width=True)
+
+# Convert phone numbers to text
+if "Phone" in data.columns:
+    data["Phone"] = data["Phone"].astype("string")
     st.subheader("👥 Customer Data")
     st.dataframe(data, use_container_width=True)
 
